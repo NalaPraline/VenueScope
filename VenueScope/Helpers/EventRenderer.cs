@@ -776,11 +776,7 @@ public static class EventRenderer
         string venueRegion   = Plugin.GetServerRegion(server) ?? string.Empty;
         string currentRegion = Plugin.GetCurrentCharacterRegion() ?? venueRegion;
 
-        // everyone can visit Materia, and Materia players can visit North America
-        bool needsSwitch = venueRegion != currentRegion
-                        && !string.IsNullOrEmpty(venueRegion)
-                        && venueRegion != "Oceania"
-                        && !(currentRegion == "Oceania" && venueRegion == "North America");
+        bool needsSwitch = !string.IsNullOrEmpty(venueRegion) && !CanVisit(currentRegion, venueRegion);
 
         if (!needsSwitch)
         {
@@ -830,6 +826,19 @@ public static class EventRenderer
                 Type    = NotificationType.Warning,
             });
         }
+    }
+
+    // where your character can go by DC travel without logging in another one
+    // everyone can go to Oceania, NA and EU can go to each other since december 2026
+    internal static bool CanVisit(string from, string to)
+    {
+        if (from == to || to == "Oceania") return true;
+        return (from, to) switch
+        {
+            ("North America", "Europe")        => true,
+            ("Europe", "North America")        => true,
+            _                                  => false,
+        };
     }
 
     private static void Dot()

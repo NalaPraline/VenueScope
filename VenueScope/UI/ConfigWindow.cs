@@ -32,7 +32,7 @@ public sealed class ConfigWindow : Window, IDisposable
         ["North America"] = [2, 4],
         ["Europe"]        = [3, 4],
         ["Japan"]         = [1, 4],
-        ["Oceania"]       = [4, 2],
+        ["Oceania"]       = [4],
     };
 
     private const float SidebarW = 170f;

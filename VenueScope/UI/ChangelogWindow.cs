@@ -15,6 +15,14 @@ public sealed class ChangelogWindow : Window, IDisposable
 
     private static readonly Release[] Releases =
     [
+        new("1.1.1.2", "December 2026", "North America and Europe travel",
+            [],
+            [
+                "North America and Europe characters now travel to each other's venues directly, without switching to your other character",
+            ],
+            [
+                "Oceania characters no longer go to North America venues without switching character, and the Oceania list no longer shows North America by default",
+            ]),
         new("1.1.1.1", "November 2026", "Lighter downloads and region travel for 7.58",
             [],
             [
